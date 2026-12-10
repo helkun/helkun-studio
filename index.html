@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helkun Studio — Independent Android Utility &amp; Productivity App Studio</title>
+  <meta name="description" content="Helkun Studio merancang aplikasi Android ringan, presisi, 100% offline-ready, dan menghargai privasi berbasis Kotlin &amp; Jetpack Compose.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232563EB'/%3E%3Cpath d='M10 10h4.5v6h7v-6H26v16h-4.5v-6h-7v6H10V10z' fill='%23fff'/%3E%3Ccircle cx='26' cy='10' r='3' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('helkun-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-grid-pattern">
+  <!-- Sticky Glassmorphic Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Helkun Studio Beranda">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="url(#helkunBrandGrad)" />
+          <path d="M12 11.5H16.2V18.1H23.8V11.5H28V28.5H23.8V21.9H16.2V28.5H12V11.5Z" fill="#FFFFFF" />
+          <path d="M27.5 8.5L31.5 12.5L27.5 16.5L23.5 12.5L27.5 8.5Z" fill="#10B981" />
+          <defs>
+            <linearGradient id="helkunBrandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2563EB" />
+              <stop offset="1" stop-color="#1E40AF" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>
+          Helkun Studio
+          <span class="brand-text-sub">Android Utility Lab</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi Utama">
+        <a href="#aplikasi" class="nav-link">Aplikasi</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="privacy-policy.html" class="nav-link">Kebijakan Privasi</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah Tema">
+          <svg class="theme-icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi Seluler">
+    <a href="#aplikasi" class="nav-link">Aplikasi</a>
+    <a href="#tentang" class="nav-link">Tentang</a>
+    <a href="privacy-policy.html" class="nav-link">Kebijakan Privasi</a>
+    <a href="#kontak" class="nav-link">Kontak</a>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="pill-badge">
+            <span class="pill-badge-dot" aria-hidden="true"></span>
+            <span>Independent Android Studio &bull; Privacy-First &amp; Offline-Ready</span>
+          </div>
+
+          <h1 class="hero-title">
+            Aplikasi Utilitas Android Ringan, Presisi, dan <span class="hero-title-accent">100% Menghargai Privasi.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Helkun Studio merancang perangkat lunak mobile modern berbasis Kotlin &amp; Jetpack Compose untuk membantu produktivitas harian, pencatatan keuangan, survei lapangan, hingga manajemen dokumen tanpa ketergantungan cloud.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#aplikasi" class="btn btn-primary">
+              <span>Jelajahi Aplikasi</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </a>
+            <a href="privacy-policy.html" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>Kebijakan Privasi Play Store</span>
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Ringkasan Arsitektur Studio">
+            <div>
+              <div class="hero-stat-value">6 Aplikasi Native</div>
+              <div class="hero-stat-label">Kotlin &amp; Jetpack Compose</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">0 Server Pelacakan</div>
+              <div class="hero-stat-label">Penyimpanan Lokal SQLite / Room</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">Offline-First</div>
+              <div class="hero-stat-label">Siap di Lapangan Tanpa Sinyal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Showcase Grid -->
+    <section id="aplikasi" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Portofolio Resmi</div>
+          <h2 class="section-title">Koleksi Aplikasi</h2>
+          <p class="section-desc">
+            Setiap aplikasi dibangun untuk satu tujuan yang jelas: cepat dibuka, hemat baterai, bekerja penuh tanpa koneksi internet, dan menjaga kendali penuh data tetap di tangan Anda.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter kategori aplikasi">
+          <button type="button" class="filter-chip active" data-app-filter="all">Semua Aplikasi (6)</button>
+          <button type="button" class="filter-chip" data-app-filter="finance">Keuangan &amp; Tagihan</button>
+          <button type="button" class="filter-chip" data-app-filter="field">GIS &amp; Lapangan</button>
+          <button type="button" class="filter-chip" data-app-filter="utility">Dokumen &amp; Utilitas</button>
+        </div>
+
+        <div class="apps-grid" id="appsGrid">
+          <!-- 1. KasNara -->
+          <article class="app-card" data-category="finance">
+            <div class="app-card-top">
+              <div class="app-icon-wrap" style="background: linear-gradient(135deg, #10B981, #047857);">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="3" />
+                  <path d="M16 12h4" />
+                  <circle cx="16" cy="12" r="1" fill="#FFFFFF" />
+                  <path d="M6 9h5" />
+                </svg>
+              </div>
+              <span class="app-category-tag">Keuangan &amp; UMKM</span>
+            </div>
+
+            <div>
+              <h3 class="app-title">KasNara</h3>
+              <span class="package-badge">com.helkun.kasnara</span>
+            </div>
+
+            <p class="app-desc">
+              Pencatatan Keuangan Pribadi, Anak Kos &amp; UMKM Offline dengan OCR Struk &amp; Ekspor Laporan.
+            </p>
+
+            <ul class="app-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Pemindaian struk belanja otomatis secara lokal (on-device OCR)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Buku kas multi-dompet, anggaran bulanan &amp; catatan utang-piutang</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Ekspor laporan PDF/CSV &amp; cadangan terenkripsi di perangkat</span>
+              </li>
+            </ul>
+
+            <div class="app-card-footer">
+              <span class="offline-pill">100% Offline</span>
+              <a href="privacy-policy.html#kasnara" class="app-privacy-link">
+                <span>Privacy Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Garantika -->
+          <article class="app-card" data-category="finance">
+            <div class="app-card-top">
+              <div class="app-icon-wrap" style="background: linear-gradient(135deg, #2563EB, #1D4ED8);">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </div>
+              <span class="app-category-tag">Tagihan &amp; Garansi</span>
+            </div>
+
+            <div>
+              <h3 class="app-title">Garantika</h3>
+              <span class="package-badge">com.helkun.garantika</span>
+            </div>
+
+            <p class="app-desc">
+              Pengingat Tagihan Rutin &amp; Brankas Kartu Garansi Elektronik Offline dengan Notifikasi Lokal.
+            </p>
+
+            <ul class="app-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Simpan foto faktur, nomor seri &amp; masa berlaku garansi barang</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Penjadwalan pengingat jatuh tempo lokal via Android WorkManager</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Tanpa sinkronisasi akun atau unggahan dokumen garansi ke cloud</span>
+              </li>
+            </ul>
+
+            <div class="app-card-footer">
+              <span class="offline-pill">100% Offline</span>
+              <a href="privacy-policy.html#garantika" class="app-privacy-link">
+                <span>Privacy Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. GeoTerra -->
+          <article class="app-card" data-category="field">
+            <div class="app-card-top">
+              <div class="app-icon-wrap" style="background: linear-gradient(135deg, #0D9488, #0F766E);">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
+              </div>
+              <span class="app-category-tag">GIS &amp; Survei</span>
+            </div>
+
+            <div>
+              <h3 class="app-title">GeoTerra</h3>
+              <span class="package-badge">com.helkun.geoterra</span>
+            </div>
+
+            <p class="app-desc">
+              Aplikasi Survei Lapangan &amp; Pemetaan GIS Offline (UTM/WGS84, MBtiles, SHP, DXF, KML, GeoJSON).
+            </p>
+
+            <ul class="app-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Peta dasar MBtiles offline &amp; konversi koordinat WGS84 / UTM presisi</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Impor-ekspor SHP, DXF, KML, GeoJSON, CSV &amp; pengukuran luas/keliling</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Waypoint &amp; track GPS lapangan disimpan privat di memori perangkat</span>
+              </li>
+            </ul>
+
+            <div class="app-card-footer">
+              <span class="offline-pill">100% Offline</span>
+              <a href="privacy-policy.html#geoterra" class="app-privacy-link">
+                <span>Privacy Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. GPS Camera -->
+          <article class="app-card" data-category="field">
+            <div class="app-card-top">
+              <div class="app-icon-wrap" style="background: linear-gradient(135deg, #0284C7, #0369A1);">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                  <circle cx="12" cy="13" r="1.2" fill="#FFFFFF" />
+                </svg>
+              </div>
+              <span class="app-category-tag">Dokumentasi Lapangan</span>
+            </div>
+
+            <div>
+              <h3 class="app-title">GPS Camera</h3>
+              <span class="package-badge">com.helkun.gpscamera</span>
+            </div>
+
+            <p class="app-desc">
+              Kamera Dokumentasi Lapangan dengan Stempel Koordinat GPS, Kompas, Elevasi &amp; Peta Mini.
+            </p>
+
+            <ul class="app-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Watermark otomatis lintang-bujur, UTM, azimuth kompas &amp; elevasi</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Penyematan metadata EXIF GPS &amp; catatan proyek di atas foto</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Pemrosesan overlay foto &amp; peta mini berjalan langsung di perangkat</span>
+              </li>
+            </ul>
+
+            <div class="app-card-footer">
+              <span class="offline-pill">100% Offline</span>
+              <a href="privacy-policy.html#gpscamera" class="app-privacy-link">
+                <span>Privacy Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. DocScan -->
+          <article class="app-card" data-category="utility">
+            <div class="app-card-top">
+              <div class="app-icon-wrap" style="background: linear-gradient(135deg, #4F46E5, #3730A3);">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="4" y1="14" x2="20" y2="14" />
+                </svg>
+              </div>
+              <span class="app-category-tag">Manajemen Dokumen</span>
+            </div>
+
+            <div>
+              <h3 class="app-title">DocScan</h3>
+              <span class="package-badge">com.helkun.docscan</span>
+            </div>
+
+            <p class="app-desc">
+              Pemindai Dokumen &amp; Struk Cerdas ke PDF dengan Deteksi Tepi Otomatis &amp; Filter Kontras.
+            </p>
+
+            <ul class="app-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Deteksi tepi kertas otomatis &amp; koreksi perspektif real-time</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Filter peningkatan teks hitam-putih tajam &amp; penggabungan halaman PDF</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Dokumen sensitif (KTP, kontrak, struk) diproses 100% tanpa server luar</span>
+              </li>
+            </ul>
+
+            <div class="app-card-footer">
+              <span class="offline-pill">100% Offline</span>
+              <a href="privacy-policy.html#docscan" class="app-privacy-link">
+                <span>Privacy Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. NetPulse Monitor -->
+          <article class="app-card" data-category="utility">
+            <div class="app-card-top">
+              <div class="app-icon-wrap" style="background: linear-gradient(135deg, #059669, #0F172A);">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <span class="app-category-tag">Utilitas Jaringan</span>
+            </div>
+
+            <div>
+              <h3 class="app-title">NetPulse Monitor</h3>
+              <span class="package-badge">id.helkun.netpulsemonitor</span>
+            </div>
+
+            <p class="app-desc">
+              Pemantau Statistik Penggunaan Data Internet Wi-Fi &amp; Seluler Per Aplikasi Secara Real-Time.
+            </p>
+
+            <ul class="app-features">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Statistik kuota harian, mingguan &amp; bulanan per aplikasi secara akurat</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Pemisahan metrik unduhan &amp; unggahan Wi-Fi vs jaringan seluler</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                <span>Membaca statistik sistem lokal tanpa menyadap isi paket lalu lintas</span>
+              </li>
+            </ul>
+
+            <div class="app-card-footer">
+              <span class="offline-pill">Lokal di Perangkat</span>
+              <a href="privacy-policy.html#netpulse" class="app-privacy-link">
+                <span>Privacy Policy</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Principles Section -->
+    <section id="tentang" class="section principles-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Filosofi Rekayasa</div>
+          <h2 class="section-title">Prinsip Pengembangan</h2>
+          <p class="section-desc">
+            Setiap produk Helkun Studio dirancang dengan standar teknis yang mengutamakan keandalan jangka panjang, transparansi izin Android, dan kenyamanan pengguna.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card">
+            <div class="principle-icon emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </div>
+            <h3 class="principle-title">100% Offline-First</h3>
+            <p class="principle-desc">
+              Semua database (SQLite/Room) dan berkas tersimpan lokal di perangkat pengguna. Aplikasi tetap responsif di lokasi terpencil tanpa bergantung pada koneksi internet atau langganan server.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <line x1="9" y1="9" x2="15" y2="15" />
+                <line x1="15" y1="9" x2="9" y2="15" />
+              </svg>
+            </div>
+            <h3 class="principle-title">Tanpa Pelacakan &amp; Tanpa Iklan Mengganggu</h3>
+            <p class="principle-desc">
+              Tidak mengumpulkan data pribadi ke server eksternal. Kami tidak menyertakan SDK analitik pelacak perilaku maupun iklan pop-up yang mengganggu fokus kerja Anda.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <h3 class="principle-title">Material Design 3 Native</h3>
+            <p class="principle-desc">
+              Antarmuka responsif, hemat baterai, dan mengikuti standar Android terbaru dengan dukungan penuh Jetpack Compose, mode gelap adaptif, serta aksesibilitas layar yang bersih.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontak" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <div class="section-eyebrow">Dukungan Pengembang Resmi</div>
+            <h2 class="section-title" style="margin-bottom: 10px;">Butuh Bantuan atau Umpan Balik?</h2>
+            <p class="section-desc">
+              Untuk dukungan teknis aplikasi, laporan bug, pertanyaan privasi Google Play, atau permintaan fitur, hubungi tim pengembang Helkun Studio melalui email resmi kami.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <div class="email-chip" id="supportEmailText">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span>helkun2605@gmail.com</span>
+            </div>
+
+            <button type="button" class="btn btn-primary copy-btn" data-copy-text="helkun2605@gmail.com" data-copy-label="Email dukungan berhasil disalin">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Salin Email</span>
+            </button>
+
+            <a href="mailto:helkun2605@gmail.com?subject=Dukungan%20Aplikasi%20Helkun%20Studio" class="btn btn-secondary">
+              <span>Kirim Email</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Helkun Studio. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Kebijakan Privasi (Privacy Policy)</a>
+        <a href="terms.html">Ketentuan Penggunaan (Terms of Use)</a>
+        <a href="mailto:helkun2605@gmail.com">helkun2605@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

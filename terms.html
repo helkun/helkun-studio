@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ketentuan Penggunaan (Terms of Use) — Helkun Studio</title>
+  <meta name="description" content="Ketentuan Penggunaan resmi untuk seluruh aplikasi Android yang dikembangkan oleh Helkun Studio.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%232563EB'/%3E%3Cpath d='M10 10h4.5v6h7v-6H26v16h-4.5v-6h-7v6H10V10z' fill='%23fff'/%3E%3Ccircle cx='26' cy='10' r='3' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('helkun-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Glassmorphic Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Helkun Studio Beranda">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="url(#helkunBrandGradTerms)" />
+          <path d="M12 11.5H16.2V18.1H23.8V11.5H28V28.5H23.8V21.9H16.2V28.5H12V11.5Z" fill="#FFFFFF" />
+          <path d="M27.5 8.5L31.5 12.5L27.5 16.5L23.5 12.5L27.5 8.5Z" fill="#10B981" />
+          <defs>
+            <linearGradient id="helkunBrandGradTerms" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2563EB" />
+              <stop offset="1" stop-color="#1E40AF" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>
+          Helkun Studio
+          <span class="brand-text-sub">Terms of Use</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi Utama">
+        <a href="index.html#aplikasi" class="nav-link">Aplikasi</a>
+        <a href="index.html#tentang" class="nav-link">Tentang</a>
+        <a href="privacy-policy.html" class="nav-link">Kebijakan Privasi</a>
+        <a href="index.html#kontak" class="nav-link">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Ubah tema terang atau gelap" title="Ubah Tema">
+          <svg class="theme-icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="theme-icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Buka menu navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi Seluler">
+    <a href="index.html#aplikasi" class="nav-link">Aplikasi</a>
+    <a href="index.html#tentang" class="nav-link">Tentang</a>
+    <a href="privacy-policy.html" class="nav-link">Kebijakan Privasi</a>
+    <a href="index.html#kontak" class="nav-link">Kontak</a>
+  </nav>
+
+  <section class="page-hero bg-grid-pattern">
+    <div class="container">
+      <div class="pill-badge">
+        <span class="pill-badge-dot" aria-hidden="true"></span>
+        <span>Legal &amp; License Agreement</span>
+      </div>
+      <h1 class="hero-title" style="font-size: clamp(1.9rem, 3.8vw, 2.75rem); margin-top: 18px;">
+        Ketentuan Penggunaan (Terms of Use)
+      </h1>
+      <p class="hero-subtitle" style="margin-top: 12px;">
+        Dengan mengunduh, memasang, atau menggunakan aplikasi Android milik <strong>Helkun Studio</strong> (termasuk KasNara, Garantika, GeoTerra, GPS Camera, DocScan, dan NetPulse Monitor), Anda menyetujui ketentuan penggunaan di bawah ini.
+      </p>
+      <div class="page-meta-row">
+        <span><strong>Pembaruan Terakhir:</strong> 10 Desember 2026</span>
+        <span><strong>Pengembang:</strong> Helkun Studio</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container policy-layout">
+    <section class="policy-card">
+      <h2>1. Lisensi Penggunaan (License Grant)</h2>
+      <p>
+        Helkun Studio memberikan kepada Anda lisensi pribadi, non-eksklusif, dan tidak dapat dipindahtangankan untuk menggunakan aplikasi kami pada perangkat Android yang Anda miliki atau kendalikan untuk keperluan pribadi, produktivitas, maupun pekerjaan lapangan sesuai hukum yang berlaku.
+      </p>
+      <p>
+        Anda tidak diperkenankan menyalin, memodifikasi, mendekompilasi, melakukan rekayasa balik (<em>reverse engineering</em>), atau mendistribusikan ulang kode biner aplikasi di luar saluran resmi Google Play tanpa izin tertulis dari Helkun Studio.
+      </p>
+    </section>
+
+    <section class="policy-card">
+      <h2>2. Tanggung Jawab Data &amp; Cadangan Lokal (Local Data Responsibility)</h2>
+      <p>
+        Karena seluruh aplikasi Helkun Studio beroperasi secara <strong>offline-first</strong> di penyimpanan lokal perangkat Anda tanpa server cadangan otomatis dari pengembang, Anda bertanggung jawab penuh untuk melakukan pencadangan (<em>backup</em>) atau ekspor berkas penting (catatan keuangan, kartu garansi, data survei GIS, maupun dokumen PDF) secara berkala sebelum mengganti perangkat atau menghapus aplikasi.
+      </p>
+      <div class="callout-en">
+        <strong>English Summary</strong>
+        Since Helkun Studio apps store all user data locally on your device without developer cloud sync, you are solely responsible for periodically backing up or exporting your important records before uninstalling the app or switching devices.
+      </div>
+    </section>
+
+    <section class="policy-card">
+      <h2>3. Batasan Akurasi &amp; Penafian (Disclaimer of Warranties)</h2>
+      <p>
+        Aplikasi disediakan sebagaimana adanya (<em>"as is"</em>). Untuk aplikasi pemetaan dan dokumentasi lapangan seperti <strong>GeoTerra</strong> dan <strong>GPS Camera</strong>, tingkat akurasi koordinat GNSS/kompas bergantung pada perangkat keras sensor ponsel, kondisi atmosfer, dan lingkungan sekitar; gunakan peralatan survei tersertifikasi apabila dibutuhkan pengukuran legal/kadastral resmi.
+      </p>
+      <p>
+        Demikian pula pada aplikasi <strong>KasNara</strong>, <strong>Garantika</strong>, <strong>DocScan</strong>, dan <strong>NetPulse Monitor</strong>, pengingat notifikasi serta statistik kuota bergantung pada kebijakan penghematan baterai sistem Android dan akurasi API perangkat masing-masing.
+      </p>
+    </section>
+
+    <section class="policy-card">
+      <h2>4. Kekayaan Intelektual &amp; Kontak</h2>
+      <p>
+        Seluruh nama merek, ikon, desain antarmuka, dan kode sumber aplikasi merupakan hak kekayaan intelektual milik Helkun Studio. Untuk pertanyaan terkait ketentuan penggunaan atau kerja sama, silakan hubungi kami melalui:
+      </p>
+      <p>
+        Email Resmi: <a href="mailto:helkun2605@gmail.com"><strong>helkun2605@gmail.com</strong></a> &bull;
+        <a href="privacy-policy.html">Baca Kebijakan Privasi</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Helkun Studio. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="privacy-policy.html">Kebijakan Privasi (Privacy Policy)</a>
+        <a href="mailto:helkun2605@gmail.com">helkun2605@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
