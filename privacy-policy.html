@@ -119,6 +119,7 @@
         <button type="button" class="filter-chip" data-policy-select="gpscamera" role="tab" aria-selected="false">GPS Camera</button>
         <button type="button" class="filter-chip" data-policy-select="docscan" role="tab" aria-selected="false">DocScan</button>
         <button type="button" class="filter-chip" data-policy-select="netpulse" role="tab" aria-selected="false">NetPulse Monitor</button>
+        <button type="button" class="filter-chip" data-policy-select="netshield" role="tab" aria-selected="false">NetShield DNS</button>
       </div>
 
       <button type="button" class="btn btn-sm btn-emerald" id="copyPlayConsoleLink">
@@ -196,6 +197,15 @@
           <h3 class="permission-title" style="margin-top: 4px;">Notifikasi Lokal</h3>
           <p class="permission-desc">
             Digunakan secara lokal oleh penjadwal sistem <strong>Android WorkManager</strong> untuk menampilkan pengingat jatuh tempo tagihan rutin dan berakhirnya masa berlaku kartu garansi pada <strong>Garantika</strong>, tanpa layanan <em>push notification</em> jarak jauh.
+          </p>
+        </div>
+        <div class="permission-item">
+          <div>
+            <span class="permission-code">BIND_VPN_SERVICE</span>
+          </div>
+          <h3 class="permission-title" style="margin-top: 4px;">Tunnel DNS Lokal (On-Device VPN Sinkhole)</h3>
+          <p class="permission-desc">
+            Khusus digunakan pada <strong>NetShield</strong> untuk membuat antarmuka tunnel VPN lokal di perangkat guna menyaring kueri DNS terhadap domain pelacak (<em>tracker</em>) dan situs berbahaya secara langsung di HP, tanpa mengirimkan lalu lintas data ke server VPN eksternal.
           </p>
         </div>
       </div>
@@ -470,6 +480,47 @@
             <tr>
               <th>English Summary</th>
               <td>NetPulse Monitor reads aggregate per-app Wi-Fi/mobile byte counters locally via Android system APIs. It never inspects packet payloads, browsing history, or transmits usage data externally.</td>
+            </tr>
+          </table>
+        </article>
+
+        <!-- NetShield DNS Firewall -->
+        <article class="app-policy-card" id="netshield" data-app-id="netshield">
+          <div class="app-policy-header">
+            <div class="app-policy-title-group">
+              <div class="app-icon-wrap" style="background: linear-gradient(135deg, #0D9488, #0F172A); width: 48px; height: 48px; border-radius: 13px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <h3 style="margin: 0; font-size: 1.2rem;">NetShield - Local DNS Firewall</h3>
+                <span class="package-badge" style="margin-top: 4px;">com.helkun.netshield</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary copy-btn" data-copy-hash="netshield" data-copy-label="Link kebijakan privasi NetShield disalin">
+              Salin Link Play Console (#netshield)
+            </button>
+          </div>
+          <p>
+            <strong>NetShield</strong> memanfaatkan API <code>VpnService</code> Android secara murni lokal (<em>on-device local DNS sinkhole</em>) untuk menyaring permintaan DNS terhadap domain pelacak dan ancaman keamanan sebelum diteruskan ke resolver DNS pilihan pengguna (Cloudflare, Google, atau Quad9). Aplikasi ini tidak merutekan lalu lintas internet melalui server VPN jarak jauh dan tidak mencatat atau membagikan riwayat penjelajahan ke pihak mana pun.
+          </p>
+          <table class="data-safety-table">
+            <tr>
+              <th>Data Dikumpulkan (Data Collected)</th>
+              <td>Tidak ada riwayat DNS atau data aktivitas pengguna yang dikirim ke pengembang (None)</td>
+            </tr>
+            <tr>
+              <th>Data Dibagikan (Data Shared)</th>
+              <td>Tidak ada (None)</td>
+            </tr>
+            <tr>
+              <th>Izin yang Digunakan</th>
+              <td><code>BIND_VPN_SERVICE</code>, <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>POST_NOTIFICATIONS</code></td>
+            </tr>
+            <tr>
+              <th>English Summary</th>
+              <td>NetShield uses Android VpnService strictly as an on-device local DNS filter to block trackers and malicious domains locally. No traffic is routed through remote VPN servers, and DNS logs remain solely on the user's device.</td>
             </tr>
           </table>
         </article>
