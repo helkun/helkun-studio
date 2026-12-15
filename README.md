@@ -6,7 +6,7 @@ Website portofolio resmi dan pusat dokumen legal (Privacy Policy & Terms of Use)
 
 ```text
 .
-├── index.html             # Halaman utama showcase studio & 6 aplikasi Android
+├── index.html             # Halaman utama showcase studio & 7 aplikasi Android
 ├── privacy-policy.html    # Kebijakan Privasi resmi (siap untuk Google Play Console)
 ├── terms.html             # Ketentuan Penggunaan resmi
 ├── assets/
@@ -31,6 +31,7 @@ Halaman `privacy-policy.html` mendukung *hash routing* dan pemilih aplikasi otom
 - **GPS Camera** (`com.helkun.gpscamera`): `https://<domain-anda>/privacy-policy.html#gpscamera`
 - **DocScan** (`com.helkun.docscan`): `https://<domain-anda>/privacy-policy.html#docscan`
 - **NetPulse Monitor** (`id.helkun.netpulsemonitor`): `https://<domain-anda>/privacy-policy.html#netpulse`
+- **NetShield** (`com.helkun.netshield`): `https://<domain-anda>/privacy-policy.html#netshield`
 
 ---
 
