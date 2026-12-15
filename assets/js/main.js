@@ -7,7 +7,7 @@
   'use strict';
 
   var THEME_STORAGE_KEY = 'helkun-theme';
-  var VALID_POLICY_APPS = ['kasnara', 'garantika', 'geoterra', 'gpscamera', 'docscan', 'netpulse'];
+  var VALID_POLICY_APPS = ['kasnara', 'garantika', 'geoterra', 'gpscamera', 'docscan', 'netpulse', 'netshield'];
   var toastTimer = null;
 
   /* ------------------------------------------------------------------------
