@@ -120,6 +120,7 @@
         <button type="button" class="filter-chip" data-policy-select="docscan" role="tab" aria-selected="false">DocScan</button>
         <button type="button" class="filter-chip" data-policy-select="netpulse" role="tab" aria-selected="false">NetPulse Monitor</button>
         <button type="button" class="filter-chip" data-policy-select="netshield" role="tab" aria-selected="false">NetShield DNS</button>
+        <button type="button" class="filter-chip" data-policy-select="sonoraplay" role="tab" aria-selected="false">SonoraPlay</button>
       </div>
 
       <button type="button" class="btn btn-sm btn-emerald" id="copyPlayConsoleLink">
@@ -486,6 +487,45 @@
             </tr>
           </table>
         </article>
+        <!-- SonoraPlay -->
+        <article class="app-policy-card" id="sonoraplay" data-app-id="sonoraplay">
+          <div class="app-policy-header">
+            <div class="app-policy-title-group">
+              <div class="app-icon-wrap has-real-icon" style="width: 48px; height: 48px; border-radius: 13px;">
+                <img src="assets/icons/sonoraplay.png" alt="Ikon Aplikasi SonoraPlay" width="48" height="48" loading="lazy">
+              </div>
+              <div>
+                <h3 style="margin: 0; font-size: 1.2rem;">SonoraPlay</h3>
+                <span class="package-badge" style="margin-top: 4px;">com.helkun.sonoraplay</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary copy-btn" data-copy-hash="sonoraplay" data-copy-label="Link kebijakan privasi SonoraPlay disalin">
+              Salin Link Play Console (#sonoraplay)
+            </button>
+          </div>
+          <p>
+            <strong>SonoraPlay</strong> adalah pemutar musik dan video lokal 100% offline dari Helkun Studio. Seluruh daftar putar (<em>playlist</em>), lagu/video favorit, dan riwayat pemutaran disimpan secara lokal di perangkat pengguna. Aplikasi tidak mengumpulkan, mengirim, atau membagikan data pribadi maupun daftar media pengguna ke server eksternal mana pun.
+          </p>
+          <table class="data-safety-table">
+            <tr>
+              <th>Data Dikumpulkan (Data Collected)</th>
+              <td>Tidak ada data pribadi atau daftar media yang dikirim ke pengembang (None)</td>
+            </tr>
+            <tr>
+              <th>Data Dibagikan (Data Shared)</th>
+              <td>Tidak ada (None)</td>
+            </tr>
+            <tr>
+              <th>Izin yang Digunakan</th>
+              <td><code>READ_MEDIA_AUDIO</code>, <code>READ_MEDIA_VIDEO</code>, <code>POST_NOTIFICATIONS</code> (memindai &amp; memutar media lokal serta menampilkan kontrol notifikasi pemutaran)</td>
+            </tr>
+            <tr>
+              <th>English Summary</th>
+              <td>SonoraPlay is a 100% offline music and video player. All playlists, favorites, and playback history remain strictly on the user's device with zero data collection or external transmission.</td>
+            </tr>
+          </table>
+        </article>
+
       </div>
     </section>
 
