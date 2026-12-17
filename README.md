@@ -32,6 +32,7 @@ Halaman `privacy-policy.html` mendukung *hash routing* dan pemilih aplikasi otom
 - **DocScan** (`com.helkun.docscan`): `https://<domain-anda>/privacy-policy.html#docscan`
 - **NetPulse Monitor** (`id.helkun.netpulsemonitor`): `https://<domain-anda>/privacy-policy.html#netpulse`
 - **NetShield** (`com.helkun.netshield`): `https://<domain-anda>/privacy-policy.html#netshield`
+- **SonoraPlay** (`com.helkun.sonoraplay`) — Pemutar musik Hi-Res & video cinema offline tanpa iklan dengan playlist, equalizer, & mode PiP. ([Privacy Policy](https://helkun.github.io/helkun-studio/privacy-policy.html#sonoraplay))
 
 ---
 
